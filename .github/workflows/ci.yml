@@ -13,11 +13,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
       - run: npm install
@@ -32,12 +32,12 @@ jobs:
 
       - name: Verify dist is up to date
         run: |
-          git diff --exit-code -- dist/ ':!dist/*.map' || (echo "dist/ is out of date. Run 'npm run build' and commit." && exit 1)
+          git diff --exit-code -- dist/ ':!dist/**/*.map' ':!dist/*.map' || (echo "dist/ is out of date. Run 'npm run build' and commit." && exit 1)
 
   agent-instructions:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check agent instructions (dogfood)
         uses: malmichaels-gif/agent-instructions-kit@v0

@@ -24,9 +24,15 @@ pnpm-debug.log*
 # Test coverage
 coverage/
 
+# Declaration source maps (contain absolute paths, differ per machine)
+dist/**/*.d.ts.map
+
 # Temporary files
 *.tmp
 *.temp
+
+# Test scratch dirs (cli.test.ts best-effort cleanup can leave residue on Windows)
+test-fixtures-cli/
 
 # Claude Code
 .claude/
